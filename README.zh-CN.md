@@ -1,12 +1,38 @@
-[English](README.md)
+[English](README.md) · [MuseVid 官网](https://musevid.ai/)
 
-# MuseVid AI 音乐视频创作指南
+# MuseVidPrompt · 音乐视频分镜工具箱
 
-[MuseVid AI](https://musevid.ai/) 把歌词创作、作曲、角色设计和音乐视频制作放在同一个工作流里。你可以从一句歌词开始，也可以直接上传已完成的歌曲，先看分镜，再决定要生成哪些画面。
+播放自己的歌，听到想换画面的地方按 **C**。为每个镜头写首帧、选运镜，再把时间码导出到剪辑软件。整个工具只有一个 HTML 文件，可以离线使用，无需账号、API 密钥或安装依赖。
 
-这份指南用一个 15 秒的原创故事演示如何把音乐写成镜头。所有提示词都可以直接复制。文末还附有本地分镜工具。
+**[下载离线工具 ↓](https://github.com/bella-collab11/MuseVidPrompt/releases/latest/download/MuseVidPlanner.html)** · [查看源文件](studio/index.html) · [12 套创作方案](library/treatments.md) · [30 种运镜](library/camera.md)
 
-**[用自己的歌制作 MV](https://musevid.ai/music-to-video) · [从文字开始作曲](https://musevid.ai/ai-music-generator) · [查看完整分镜](examples/storyboard.md)**
+![分镜工具的剪辑时间轴、风格菜单和导出选项](studio/preview.png)
+
+## 第一次使用
+
+1. 用电脑浏览器打开下载的 HTML 文件。点击右上角可切换中英文。示例提示词为英文，可直接改写为中文。
+2. 没有音频也能试。找到第一个镜头，点击「对半切分」，为新镜头选择不同的运镜。导出 JSON，重新载入即可接着编辑。
+3. 换自己的歌时，选择本地音频，确认重置后播放，按 **C** 切镜。也可输入原曲秒数，例如 `12.5`。输入文字时快捷键暂停。
+4. 选一个风格并点击「填充分镜提示词」。这会保留剪辑点，替换所有镜头文字和对口型标记。先保存已有修改。模板按四个情节节点分配画面，长歌需要逐镜改写。
+5. 保存 JSON 后再关闭页面。音频不会上传，也不会随 JSON 保存。下次先打开音频，再载入分镜。
+
+## 挑一个练习
+
+| 目标 | 材料 | 练习 |
+| --- | --- | --- |
+| 讲清一个小故事 | [15 秒 · 3 镜头](examples/storyboard.md) · [JSON](examples/plan.json) | 不用台词，通过红围巾交代人物关系。 |
+| 完成整首歌的分镜 | [2 分 40 秒 · 26 镜头](examples/night-ferry.md) · [JSON](examples/night-ferry.json) | 追踪船票如何变成纸船，比较两次副歌的构图。 |
+| 改善提示词 | [修改前后对照](library/repairs.md) | 排查换脸、运镜冲突和节奏问题。 |
+| 用智能体规划 | [分镜 Skill](musevid-storyboard/SKILL.md) | 把歌词或时间点转成可编辑的镜头清单。 |
+
+在 GitHub 的 JSON 文件页点击 **Download raw file** 下载。两个示例都是原创练习，不附带录音。工具不会分析节拍或生成视频。
+
+### 导出格式
+
+- **JSON** 用于继续编辑。镜头时间从片段起点算起，导出会按顺序重编镜头号，只保留标准字段。
+- **SRT** 把画面要点作为临时字幕，方便叠在原曲上检查节奏。**CSV** 可用于表格，**Markdown** 适合发给剪辑师。三者均使用原曲时间。
+- 例如从第 25 秒开始，5 秒后切镜。JSON 第二镜的起点为 5000 毫秒，SRT 对应 00:00:30,000。调整时间范围会重置镜头，操作前先保存。
+- 网页端制作可把选好的提示词手动带到 [MuseVid 音乐转视频](https://musevid.ai/music-to-video)。
 
 ## 手里有什么，就从哪里开始
 

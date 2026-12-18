@@ -1,12 +1,38 @@
-[简体中文](README.zh-CN.md)
+[简体中文](README.zh-CN.md) · [MuseVid](https://musevid.ai/)
 
-# MuseVid AI Music Video Guide
+# MuseVidPrompt · Music video storyboard kit
 
-[MuseVid AI](https://musevid.ai/) brings lyric writing, music generation, character design and music video production into one workflow. Start with a line of lyrics or upload a finished track and review the storyboard before rendering.
+Play a track, press **C** where you want a cut, then write the opening frame and choose a camera move for each shot. Export timed notes to your editor. One offline HTML file, no account, API key or build step.
 
-Follow a 15-second example from the first lyric idea to the final cut. Copy the prompts into the web tools or use the optional local skill to plan your own shots.
+**[Download the offline planner ↓](https://github.com/bella-collab11/MuseVidPrompt/releases/latest/download/MuseVidPlanner.html)** · [Source](studio/index.html) · [12 treatments](library/treatments.md) · [30 camera moves](library/camera.md)
 
-**[Make a music video](https://musevid.ai/music-to-video) · [Generate a song](https://musevid.ai/ai-music-generator) · [Read the storyboard](examples/storyboard.md)**
+![The offline planner with a three-shot timeline, treatment selector and export controls](studio/preview.png)
+
+## Try it in a minute
+
+1. Open the downloaded file in a desktop browser. Switch between English and Chinese controls in the top right. Prompt templates are in English.
+2. No recording handy? **Split in half** on the first demo shot. Pick a new motion for the second shot, export JSON and reload it to resume editing.
+3. For your own song, load local audio, accept the reset and press **C** during playback. You can also enter a source time such as `12.5` seconds. Shortcuts pause while typing.
+4. Choose a treatment and **Fill shot prompts**. This preserves cuts and replaces all shot text and lip-sync flags. Save edits first. The four story beats repeat across longer sequences, so rewrite individual shots to suit your song.
+5. Save JSON before closing. Audio stays on your device and is separate from the plan. To resume, load your audio first and then restore JSON.
+
+## Pick an exercise
+
+| Goal | Start here | Try this |
+| --- | --- | --- |
+| Tell a story without dialogue | [15 seconds · 3 shots](examples/storyboard.md) · [JSON](examples/plan.json) | Use one red scarf to connect two strangers. |
+| Plan a whole song | [2:40 · 26 shots](examples/night-ferry.md) · [JSON](examples/night-ferry.json) | Follow a ticket as it becomes a paper boat. Compare the two chorus reveals. |
+| Fix a weak prompt | [Before and after](library/repairs.md) | Diagnose identity drift, conflicting camera moves and mistimed cuts. |
+| Plan with an agent | [Storyboard skill](musevid-storyboard/SKILL.md) | Turn lyrics or timestamps into an editable shot list. |
+
+On a JSON file page, choose **Download raw file**. Both exercises are original paper edits without recordings. The planner uses manual cuts and templates. It does not detect beats or render video.
+
+### Which export do I need?
+
+- **JSON** saves editable shot data relative to the excerpt. Export renumbers shots and keeps only standard fields.
+- **SRT** overlays shot cues as temporary subtitles on your master track. **CSV** works in a spreadsheet. **Markdown** is a handoff for your editor. All three use source time.
+- Start at 25 seconds and cut five seconds later. Shot two starts at 5000 ms in JSON and 00:00:30,000 in SRT. Applying a new range resets the shots, so save first.
+- To produce a video online, copy selected prompts into [MuseVid Music to Video](https://musevid.ai/music-to-video).
 
 ## Start with what you have
 

@@ -1,0 +1,242 @@
+{
+  "title": "Night Ferry",
+  "aspectRatio": "16:9",
+  "sourceStartMs": 0,
+  "durationMs": 160000,
+  "shots": [
+    {
+      "id": "ferry-01",
+      "startMs": 0,
+      "endMs": 8000,
+      "cue": "Intro · A brass bell hangs motionless on the pier",
+      "still": "A brass bell hangs motionless on the pier. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "A mooring rope tightens below the bell. Rack focus to the far ferry.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-02",
+      "startMs": 8000,
+      "endMs": 14000,
+      "cue": "Intro · A paper ticket fills the frame, its corner punched into a star",
+      "still": "A paper ticket fills the frame, its corner punched into a star. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Tilt from the star to the amber cabin light directly above it.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-03",
+      "startMs": 14000,
+      "endMs": 20000,
+      "cue": "Verse 1 · A courier in a silver jacket steps onto the empty ferry holding the ticket",
+      "still": "A courier in a silver jacket steps onto the empty ferry holding the ticket. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Track left to right at waist height. The ticket stays in the near hand.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-04",
+      "startMs": 20000,
+      "endMs": 28000,
+      "cue": "Verse 1 · The silver sleeve brushes an empty bench with a star scratched into the varnish",
+      "still": "The silver sleeve brushes an empty bench with a star scratched into the varnish. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Push in as the hand pauses over the scratch.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-05",
+      "startMs": 28000,
+      "endMs": 34000,
+      "cue": "Verse 1 · A thick rope rests around a wet steel bollard",
+      "still": "A thick rope rests around a wet steel bollard. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Lock the frame. A deckhand lifts the rope clear and the pier slips left.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-06",
+      "startMs": 34000,
+      "endMs": 40000,
+      "cue": "Verse 1 · The courier in silver sits by the round window, ticket flat on one knee",
+      "still": "The courier in silver sits by the round window, ticket flat on one knee. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Slide parallel to the glass until a reflected amber light meets the punched hole.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-07",
+      "startMs": 40000,
+      "endMs": 46000,
+      "cue": "Lift · A distant lighthouse sits inside the dark circular window",
+      "still": "A distant lighthouse sits inside the dark circular window. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Hold as a beam sweeps across the water from right to left.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-08",
+      "startMs": 46000,
+      "endMs": 50000,
+      "cue": "Lift · The courier in silver raises the ticket to eye level",
+      "still": "The courier in silver raises the ticket to eye level. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Follow the wrist until the star lines up with the lighthouse.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-09",
+      "startMs": 50000,
+      "endMs": 54000,
+      "cue": "Chorus · The far shore is dark except for one amber window",
+      "still": "The far shore is dark except for one amber window. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Stay wide. A second light appears at the waterline.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-10",
+      "startMs": 54000,
+      "endMs": 58000,
+      "cue": "Chorus · Two amber lights stretch across the waves",
+      "still": "Two amber lights stretch across the waves. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Tilt up along their reflections to a row of lit windows.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-11",
+      "startMs": 58000,
+      "endMs": 64000,
+      "cue": "Chorus · A silver shoulder frames the brightening shore",
+      "still": "A silver shoulder frames the brightening shore. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Arc right until the ticket enters the center of the frame.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-12",
+      "startMs": 64000,
+      "endMs": 70000,
+      "cue": "Chorus · Seen through the punched star, a distant figure waits under a pier lamp",
+      "still": "Seen through the punched star, a distant figure waits under a pier lamp. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Pull focus to the torn edge of the ticket until the figure softens.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-13",
+      "startMs": 70000,
+      "endMs": 78000,
+      "cue": "Verse 2 · The courier in silver sits under an amber bulb, ticket on the empty bench",
+      "still": "The courier in silver sits under an amber bulb, ticket on the empty bench. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Ease backward as the hand releases the paper.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-14",
+      "startMs": 78000,
+      "endMs": 86000,
+      "cue": "Verse 2 · Air from a vent lifts one corner of the ticket",
+      "still": "Air from a vent lifts one corner of the ticket. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Track the ticket sliding a few inches. A fingertip stops it.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-15",
+      "startMs": 86000,
+      "endMs": 92000,
+      "cue": "Verse 2 · Two hands in silver cuffs hold the ticket above the scratched star",
+      "still": "Two hands in silver cuffs hold the ticket above the scratched star. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Look straight down as the hands fold the paper once across the center.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-16",
+      "startMs": 92000,
+      "endMs": 100000,
+      "cue": "Verse 2 · A half-folded paper triangle rests against the silver sleeve",
+      "still": "A half-folded paper triangle rests against the silver sleeve. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Stay tight on the thumbs pressing the last crease.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-17",
+      "startMs": 100000,
+      "endMs": 108000,
+      "cue": "Bridge · A finished paper boat sits alone on the bench",
+      "still": "A finished paper boat sits alone on the bench. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Hold the frame still as the cabin lights dim with the music.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-18",
+      "startMs": 108000,
+      "endMs": 114000,
+      "cue": "Bridge · The courier in silver stands beside the open rail with the boat",
+      "still": "The courier in silver stands beside the open rail with the boat. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Move from behind the shoulder to reveal a dark stretch of calm water.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-19",
+      "startMs": 114000,
+      "endMs": 120000,
+      "cue": "Bridge · A silver cuff and a paper boat hover just above the water by the landing steps",
+      "still": "A silver cuff and a paper boat hover just above the water by the landing steps. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Hold low. The fingers open and withdraw as the boat touches down.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-20",
+      "startMs": 120000,
+      "endMs": 124000,
+      "cue": "Final chorus · One amber reflection crosses the paper hull",
+      "still": "One amber reflection crosses the paper hull. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Track level with the boat as it drifts to the right.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-21",
+      "startMs": 124000,
+      "endMs": 130000,
+      "cue": "Final chorus · The paper boat passes a row of bright reflections",
+      "still": "The paper boat passes a row of bright reflections. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Pull back to show the width of the harbor.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-22",
+      "startMs": 130000,
+      "endMs": 136000,
+      "cue": "Final chorus · The courier in silver steps onto the opposite pier empty-handed",
+      "still": "The courier in silver steps onto the opposite pier empty-handed. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Repeat the first waist-high tracking shot, moving left to right.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-23",
+      "startMs": 136000,
+      "endMs": 142000,
+      "cue": "Final chorus · A waiting figure extends a hand beneath the pier lamp",
+      "still": "A waiting figure extends a hand beneath the pier lamp. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Focus shifts from the open palm to a second silver cuff reaching in.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-24",
+      "startMs": 142000,
+      "endMs": 148000,
+      "cue": "Final chorus · Two silver sleeves frame the water beyond the railing",
+      "still": "Two silver sleeves frame the water beyond the railing. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Tilt down to the tiny paper boat between the reflections.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-25",
+      "startMs": 148000,
+      "endMs": 154000,
+      "cue": "Outro · A star-shaped hole in the paper hull catches amber light",
+      "still": "A star-shaped hole in the paper hull catches amber light. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Keep the macro framing as the light fades from the paper.",
+      "lipSync": false
+    },
+    {
+      "id": "ferry-26",
+      "startMs": 154000,
+      "endMs": 160000,
+      "cue": "Outro · A brass bell hangs above the now empty landing",
+      "still": "A brass bell hangs above the now empty landing. Night ferry, cyan shadows and amber lamps, brushed steel, silver nylon, cinematic 35mm.",
+      "motion": "Hold for one sway of the bell and finish in stillness.",
+      "lipSync": false
+    }
+  ]
+}

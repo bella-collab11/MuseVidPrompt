@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:"
+  />
+  <title>MuseVid · Shot planner</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 1120px;
+      padding: 26px;
+      color: #f7f6fa;
+      background: #101015;
+      font:
+        15px/1.55 system-ui,
+        sans-serif;
+    }
+    header,
+    .line {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header {
+      justify-content: space-between;
+    }
+    b,
+    small {
+      color: #d6c2ff;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 56px);
+      letter-spacing: -0.04em;
+      margin: 20px 0 0;
+    }
+    p {
+      color: #c2bfcd;
+      margin: 4px 0 18px;
+    }
+    section,
+    article {
+      background: #1a1a23;
+      border: 1px solid #343440;
+      border-radius: 16px;
+      padding: 20px;
+      margin: 14px 0;
+    }
+    input,
+    select,
+    textarea,
+    button,
+    .btn {
+      font: inherit;
+      color: inherit;
+      background: #262633;
+      border: 1px solid #494958;
+      border-radius: 9px;
+      padding: 9px 12px;
+      max-width: 100%;
+    }
+    button,
+    .btn {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover,
+    .btn:hover {
+      border-color: #bd98ff;
+    }
+    button:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+    .accent {
+      background: #cbff8b;
+      color: #14210a;
+      border-color: transparent;
+    }
+    label {
+      display: grid;
+      gap: 5px;
+      color: #cbc8d6;
+      font-size: 14px;
+    }
+    label input,
+    textarea,
+    select {
+      width: 100%;
+      color: white;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 95px;
+      line-height: 1.45;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 12px;
+    }
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 12px 0;
+    }
+    .grow {
+      flex: 1;
+    }
+    audio {
+      width: 100%;
+      height: 38px;
+      margin: 14px 0;
+    }
+    #strip {
+      display: flex;
+      gap: 2px;
+      margin: 20px 0 6px;
+      height: 30px;
+    }
+    #strip button {
+      min-width: 0;
+      overflow: hidden;
+      padding: 0;
+      border: 0;
+      border-radius: 4px;
+      color: #12121c;
+      font: 600 12px monospace;
+    }
+    .line strong {
+      margin-right: auto;
+      font: 600 16px monospace;
+    }
+    .check {
+      display: flex;
+      align-items: center;
+    }
+    .check input {
+      width: auto;
+      accent-color: #cbff8b;
+    }
+    #msg {
+      color: #ffce96;
+    }
+    a {
+      color: #d5baff;
+    }
+    footer {
+      padding: 20px 0;
+    }
+    input[type="file"] {
+      width: 100%;
+    }
+    @media (max-width: 700px) {
+      body {
+        padding: 14px;
+      }
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .pair {
+        grid-template-columns: 1fr;
+      }
+      section,
+      article {
+        padding: 14px;
+      }
+      .line {
+        gap: 7px;
+      }
+      .line strong {
+        width: 100%;
+      }
+      button {
+        font-size: 14px;
+      }
+    }
+  </style>
+  <header>
+    <b>◩　MuseVid / STUDIO</b>
+    <div class="line">
+      <small>OFFLINE · 01</small><button id="lang">中文</button>
+    </div>
+  </header>
+  <h1 data-t="Cut to your song.|跟着音乐切镜头"></h1>
+  <p
+    data-t="Load a recording or start with the 15-second demo. Audio stays on your device. Save JSON before closing.|选择本地音频，或直接编辑 15 秒示例。音频只在本机播放，关闭前请保存 JSON。"
+  ></p>
+  <section>
+    <div class="grid">
+      <label
+        ><span data-t="Project|项目名称"></span
+        ><input id="title" value="The Last Wash"
+      /></label>
+      <label
+        ><span data-t="Frame|画幅"></span
+        ><select id="ratio">
+          <option>16:9</option>
+          <option>9:16</option>
+          <option>1:1</option>
+          <option>4:3</option>
+          <option>3:4</option>
+        </select></label
+      >
+      <label
+        ><span data-t="Start (seconds)|起点（秒）"></span
+        ><input id="start" type="number" min="0" step=".001" value="0"
+      /></label>
+      <label
+        ><span data-t="Length (seconds)|时长（秒）"></span
+        ><input id="length" type="number" min=".001" step=".001" value="15"
+      /></label>
+    </div>
+    <div class="pair">
+      <label
+        ><span data-t="Local audio (optional)|本地音频（可选）"></span
+        ><input id="file" type="file" accept="audio/*"
+      /></label>
+      <label
+        ><span data-t="Restore a saved plan|打开已有分镜"></span
+        ><input id="import" type="file" accept=".json"
+      /></label>
+    </div>
+    <audio id="player" controls></audio>
+    <div class="line">
+      <button id="range" data-t="Apply range|应用时间范围"></button
+      ><button
+        id="cut"
+        class="accent"
+        data-t="＋ Cut here (C)|＋ 此处切镜（C）"
+      ></button
+      ><input
+        id="manual"
+        type="number"
+        placeholder="5.25 s"
+        style="width: 110px"
+        step=".001"
+        aria-label="Source seconds"
+      /><button
+        id="insert"
+        data-t="Cut at source second|按原曲秒数切镜"
+      ></button>
+    </div>
+    <div id="strip"></div>
+    <div class="line">
+      <strong id="summary"></strong><span id="msg" role="status"></span>
+    </div>
+  </section>
+  <section>
+    <div class="line">
+      <select id="style" class="grow" aria-label="Treatment"></select
+      ><button id="apply" data-t="Fill shot prompts|填充分镜提示词"></button>
+    </div>
+    <p id="music"></p>
+    <div class="line">
+      <button id="save" class="accent">↓ JSON</button
+      ><button id="md">↓ Markdown</button><button id="srt">↓ SRT</button
+      ><button id="csv">↓ CSV</button
+      ><button id="copy" data-t="Copy prompts|复制提示词"></button>
+    </div>
+  </section>
+  <div id="cards"></div>
+  <footer>
+    <a href="https://musevid.ai/music-to-video" target="_blank" rel="noreferrer"
+      >MuseVid · Music to Video ↗</a
+    >
+  </footer>
+  <script>
+    const [styles, moves] = [
+      [
+        [
+          "Indie pop",
+          "The last wash",
+          "Cool fluorescent laundromat, midnight blue wool and a single red scarf, quiet 35mm grain",
+          "A red scarf turns behind a circular washer window",
+          "A woman in navy folds the scarf beside an empty chair",
+          "A stranger in yellow appears behind the glass door",
+          "The woman lifts the scarf to answer the stranger’s wave",
+          "96 BPM, muted guitar and coin taps. Double the vocal on the hook and leave a beat for the reply.",
+        ],
+        [
+          "Synthwave",
+          "Night ferry",
+          "Cyan cabin glass, amber running lights, deep silhouettes, polished steel",
+          "An empty ferry rests at a dark pier",
+          "A courier in a silver jacket holds a paper ticket",
+          "The opposite shore lights up one window at a time",
+          "The ticket becomes a small paper boat floating astern",
+          "108 BPM, gated snare and a two-note analog bass. Open the filter at the first glimpse of shore.",
+        ],
+        [
+          "Acoustic folk",
+          "Orchard map",
+          "Late September sun, pale green leaves, faded cotton and grainy Super 8 texture",
+          "A folded map sits on a wooden crate",
+          "A gardener in a linen shirt traces the old fence line",
+          "A row of new saplings follows the pencil line",
+          "The map lies folded beneath a stone by the first tree",
+          "78 BPM, fingerpicked guitar and dry low vocal. Bring in a second voice only for the final refrain.",
+        ],
+        [
+          "House",
+          "Pool opening",
+          "Hard noon shadows, cobalt tiles, white cotton, crisp overhead geometry",
+          "One lane rope divides an empty pool",
+          "A swimmer in a white cap stands above the deep end",
+          "Six shadows stretch across the lane markers",
+          "An expanding ring of ripples erases the reflections",
+          "124 BPM, four on the floor with clipped piano stabs. Strip the bass before the dive and bring it back on impact.",
+        ],
+        [
+          "Jazz",
+          "After closing",
+          "Tungsten lamps, worn brass, deep brown velvet and soft halation",
+          "A trumpet lies in its open case on an empty stage",
+          "A pianist in rolled sleeves studies a pencilled chord",
+          "The bartender pauses with a glass half polished",
+          "The stage lamp illuminates a closed case",
+          "Slow 6/8, upright bass and brushed snare. Leave room after each trumpet phrase for a piano answer.",
+        ],
+        [
+          "Alt rock",
+          "Fault line",
+          "Bleached concrete rehearsal room, cold daylight and scarlet cable, gritty monochrome shadows",
+          "A red guitar cable snakes across cracked concrete",
+          "A guitarist in a black tee grips the neck at the fifth fret",
+          "The drummer raises both sticks beneath a skylight",
+          "A slack cable curls beside a ringing amp",
+          "148 BPM, palm-muted eighths on the verse. Let open chords spill into feedback on the last refrain.",
+        ],
+        [
+          "Lo-fi",
+          "Library rain",
+          "Ink wash illustration, gray window light, moss green reading lamps and warm paper",
+          "Raindrops gather on a library window",
+          "A reader in a green pullover holds a pencil above a blank page",
+          "A tiny ink city fills the open notebook",
+          "The skyline dissolves into the rain on the glass",
+          "72 BPM, soft felt piano loop, late snare, low tape noise. Drop drums every eighth bar.",
+        ],
+        [
+          "Hip-hop",
+          "Corner print shop",
+          "Direct flash, saturated orange paper, black ink, tiled storefront and hard edges",
+          "An orange flyer emerges from a printer",
+          "A performer in a charcoal hoodie faces the lens in the doorway",
+          "Neighbors hold matching orange sheets along the block",
+          "A wall of flyers forms a single portrait",
+          "90 BPM, sparse kick and dry vocal. Use a printer click as a hat and mute it under the punchline.",
+        ],
+        [
+          "Ambient",
+          "Ice archive",
+          "Translucent ice, diffuse polar light, pearl gray horizon, delicate macro detail",
+          "An air bubble is suspended inside blue ice",
+          "A gloved hand holds the ice above a shallow bowl",
+          "A sliver of sky reflects in a bead of water",
+          "A circular ripple crosses the still bowl",
+          "No drums. Layer bowed glass over a low drone and let one high harmonic disappear with each drop.",
+        ],
+        [
+          "R&B",
+          "Mirror practice",
+          "Honey sidelight, plum curtains, brushed gold mirror frame and soft skin texture",
+          "A mirror reflects a single empty microphone",
+          "A singer in plum satin faces the mirror at eye level",
+          "A second reflection appears in a hinged side panel",
+          "The singer closes the side panel and looks into the lens",
+          "68 BPM, close breathy lead over Rhodes. Stack thirds on the chorus and leave the last line solo.",
+        ],
+        [
+          "Orchestral",
+          "Paper harbor",
+          "Layered paper cutouts, visible fibers, teal sea, ivory sails and miniature shadows",
+          "A folded boat rests at the edge of a paper town",
+          "A paper lighthouse keeper lifts a gold lantern",
+          "The harbor unfolds into a fleet of white sails",
+          "The boats fold back into a letter on a desk",
+          "Begin with pizzicato strings. Pass the theme to horns as the fleet opens and finish with solo cello.",
+        ],
+        [
+          "Drum and bass",
+          "Velodrome",
+          "Overcast daylight on a wooden track, lemon jersey, dark navy barriers, crisp sports photography",
+          "A front wheel waits on the painted line",
+          "A rider in lemon leans over the handlebars",
+          "The rider banks high above the blue stripe",
+          "The wheel rolls across the same painted line",
+          "174 BPM, chopped breaks over sustained sub bass. Cut to half time for one breath before the final sprint.",
+        ],
+      ],
+      [
+        [
+          "Locked wide",
+          "Hold the horizon level and leave room for the subject to enter. Finish on the full geography.",
+        ],
+        [
+          "Slow push",
+          "Ease forward along the sightline. Settle before the expression changes.",
+        ],
+        [
+          "Lateral track",
+          "Travel parallel to the subject at walking speed. Let a foreground edge pass across the frame.",
+        ],
+        [
+          "Detail insert",
+          "Hold on the smallest moving detail. Cut as it comes to rest.",
+        ],
+        [
+          "Pull back",
+          "Dolly backward to reveal the surrounding space. Leave the subject small at the end.",
+        ],
+        [
+          "Focus handoff",
+          "Keep the camera fixed. Shift focus once from the near object to the figure behind it.",
+        ],
+        [
+          "Overhead",
+          "Point straight down. Let the action cross a diagonal while the frame stays still.",
+        ],
+        [
+          "Tilt up",
+          "Begin at ground level and tilt up to the source of the sound. Stop on the eyeline.",
+        ],
+        [
+          "Tilt down",
+          "Start at eye level and tilt to the object in hand. Pause on the fingertips.",
+        ],
+        [
+          "Pan reveal",
+          "Pan from empty space toward the subject. Stop as the subject reaches the center.",
+        ],
+        [
+          "Quarter orbit",
+          "Arc a quarter circle around the stationary subject, keeping the same headroom.",
+        ],
+        [
+          "Follow behind",
+          "Follow two steps behind at shoulder height and let the subject walk out ahead.",
+        ],
+        [
+          "Retreat",
+          "Move backward in front of the advancing subject, keeping the distance constant.",
+        ],
+        [
+          "Low pass",
+          "Skim just above the floor toward the foreground reflection and stop short of it.",
+        ],
+        [
+          "Crane rise",
+          "Rise above the foreground obstruction until the whole location becomes visible.",
+        ],
+        [
+          "Crane descent",
+          "Descend from a wide view to eye level, slowing as the subject fills the frame.",
+        ],
+        [
+          "Window drift",
+          "Slide slowly along the glass until the reflection overlaps the subject.",
+        ],
+        [
+          "Stage close-up",
+          "Keep the face centered and the mouth unobstructed through the complete sung line.",
+        ],
+        [
+          "Beat zoom",
+          "Snap from medium to tight on the accent. Hold focal length steady afterward.",
+        ],
+        [
+          "Whip exit",
+          "Accelerate the pan to the right on the last beat and cut in the blur.",
+        ],
+        [
+          "Whip entry",
+          "Begin in rightward motion blur and decelerate to a stable view of the new location.",
+        ],
+        [
+          "Door wipe",
+          "Slide behind a dark door frame until it fully covers the lens.",
+        ],
+        [
+          "Reveal from black",
+          "Start behind the dark edge and slide out to reveal the room in one move.",
+        ],
+        [
+          "Handheld breath",
+          "Allow a small natural shoulder drift. Keep the horizon steady through the pause.",
+        ],
+        [
+          "Mirror pivot",
+          "Pivot from the real subject toward the reflection without crossing the mirror plane.",
+        ],
+        [
+          "Silhouette hold",
+          "Lock exposure on the bright background. Let the subject cross the light.",
+        ],
+        [
+          "Macro retreat",
+          "Begin on surface texture. Ease back and adjust focus to identify the object.",
+        ],
+        [
+          "Passing foreground",
+          "Stay still while a nearby figure briefly obscures the subject on the beat.",
+        ],
+        [
+          "Parallel glide",
+          "Track beside the moving object with the background streaming in the opposite direction.",
+        ],
+        [
+          "Empty ending",
+          "Keep the frame fixed after the subject leaves. Hold the empty space through the last sound.",
+        ],
+      ],
+    ];
+    const $ = (id) => document.getElementById(id),
+      audio = $("player"),
+      colors = ["#c5a5ff", "#91d9ff", "#cbff8b", "#ffb592"];
+    let zh = navigator.language.startsWith("zh"),
+      source = 0,
+      duration = 15000,
+      url = "",
+      dirty = false;
+    const t = (a, b) => (zh ? b : a),
+      msg = (s) => ($("msg").textContent = s),
+      ms = (x) => Math.round(Number(x) * 1000);
+    const clock = (n) =>
+      [Math.floor(n / 60000), Math.floor(n / 1000) % 60]
+        .map((x) => String(x).padStart(2, "0"))
+        .join(":") +
+      "." +
+      String(n % 1000).padStart(3, "0");
+    const blank = (startMs, endMs) => ({
+      startMs,
+      endMs,
+      cue: "",
+      still: "",
+      motion: "",
+      lipSync: false,
+    });
+    let shots = [blank(0, 5000), blank(5000, 10000), blank(10000, 15000)];
+    function option(el, name, value) {
+      el.add(new Option(name, value));
+    }
+    styles.forEach((s, i) => option($("style"), s[0] + " / " + s[1], i));
+    function fill() {
+      const s = styles[$("style").value];
+      shots.forEach((v, i) => {
+        const idx =
+          shots.length === 1 ? 0 : Math.round((i * 3) / (shots.length - 1));
+        const frame = s[3 + idx],
+          move = moves[[0, 1, 2, 3, 4, 6, 10, 12][i % 8]];
+        v.cue = frame;
+        v.still =
+          frame +
+          ". " +
+          s[2] +
+          ". " +
+          [
+            "Wide establishing view",
+            "Eye-level medium shot",
+            "Side view",
+            "Tight detail",
+            "Wide with foreground framing",
+            "Top-down composition",
+            "Three-quarter view",
+            "Shoulder height",
+          ][i % 8] +
+          ".";
+        v.motion = move[1];
+        v.lipSync = false;
+      });
+    }
+    function translate() {
+      document.documentElement.lang = zh ? "zh-CN" : "en";
+      document
+        .querySelectorAll("[data-t]")
+        .forEach((e) => (e.textContent = e.dataset.t.split("|")[+zh]));
+      $("lang").textContent = t("中文", "English");
+      render();
+    }
+    function seek(v) {
+      if (url && audio.readyState)
+        audio.currentTime = (source + v.startMs) / 1000;
+    }
+    function render() {
+      $("start").value = source / 1000;
+      $("length").value = duration / 1000;
+      $("summary").textContent =
+        shots.length +
+        t(" shots", " 个镜头") +
+        "  /  " +
+        clock(source) +
+        " → " +
+        clock(source + duration);
+      $("strip").replaceChildren();
+      $("cards").replaceChildren();
+      msg("");
+      shots.forEach((v, i) => {
+        const chip = document.createElement("button");
+        chip.style.background = colors[i % 4];
+        chip.style.flex = v.endMs - v.startMs;
+        chip.textContent = i + 1;
+        chip.title = clock(source + v.startMs);
+        chip.onclick = () => {
+          seek(v);
+          $("cards").children[i].scrollIntoView({ behavior: "smooth" });
+        };
+        $("strip").append(chip);
+        const card = document.createElement("article");
+        card.innerHTML =
+          '<div class="line"><strong></strong><button class="seek">▶</button><button class="split">' +
+          t("Split in half", "对半切分") +
+          '</button><button class="merge">' +
+          t("Merge left", "并入左镜") +
+          "</button></div><label>" +
+          t("Story beat", "画面要点") +
+          '<input class="cue"></label><div class="pair"><label>' +
+          t("Opening frame", "首帧提示词") +
+          '<textarea class="still"></textarea></label><label>' +
+          t("Motion", "运镜提示词") +
+          '<textarea class="motion"></textarea></label></div><div class="line"><select class="grow" aria-label="Camera move"></select><label class="check"><input type="checkbox">' +
+          t("Lip sync", "对口型") +
+          "</label></div>";
+        const q = (x) => card.querySelector(x);
+        q("strong").textContent =
+          "#" +
+          String(i + 1).padStart(2, "0") +
+          "　" +
+          clock(source + v.startMs) +
+          " → " +
+          clock(source + v.endMs);
+        q("strong").style.color = colors[i % 4];
+        q(".seek").disabled = !url;
+        q(".seek").onclick = () => {
+          seek(v);
+          audio.play();
+        };
+        q(".split").onclick = () =>
+          split(Math.floor((v.startMs + v.endMs) / 2));
+        q(".merge").disabled = !i;
+        q(".merge").onclick = () => {
+          if (
+            confirm(
+              t(
+                "Discard this shot and extend the previous one?",
+                "删除此镜头的内容并延长前一个镜头？",
+              ),
+            )
+          ) {
+            shots[i - 1].endMs = v.endMs;
+            shots.splice(i, 1);
+            dirty = true;
+            render();
+          }
+        };
+        for (const k of ["cue", "still", "motion"]) {
+          const e = q("." + k);
+          e.value = v[k];
+          e.oninput = () => {
+            dirty = true;
+            v[k] = e.value;
+          };
+        }
+        q("[type=checkbox]").checked = v.lipSync;
+        q("[type=checkbox]").onchange = (e) => {
+          dirty = true;
+          v.lipSync = e.target.checked;
+        };
+        const sel = q("select");
+        option(sel, t("Replace motion with…", "替换运镜提示词…"), "");
+        moves.forEach((m, j) => option(sel, m[0], j));
+        sel.onchange = () => {
+          if (sel.value !== "") {
+            q(".motion").value = v.motion = moves[sel.value][1];
+            dirty = true;
+            sel.value = "";
+          }
+        };
+        $("cards").append(card);
+      });
+    }
+    function split(n) {
+      const i = shots.findIndex((v) => v.startMs < n && n < v.endMs);
+      if (i < 0)
+        return msg(
+          t("Choose a point inside a shot.", "请在某个镜头内部切分。"),
+        );
+      const v = shots[i];
+      shots.splice(i + 1, 0, { ...v, startMs: n });
+      v.endMs = n;
+      dirty = true;
+      render();
+    }
+    $("lang").onclick = () => {
+      zh = !zh;
+      translate();
+    };
+    $("style").onchange = () => {
+      $("music").textContent = styles[$("style").value][7];
+    };
+    $("apply").onclick = () => {
+      if (
+        confirm(
+          t(
+            "Replace all shot text and reset lip sync? Cuts stay in place.",
+            "替换全部分镜文字并重置对口型？剪辑点保留。",
+          ),
+        )
+      ) {
+        fill();
+        dirty = true;
+        render();
+      }
+    };
+    $("insert").onclick = () => split(ms($("manual").value) - source);
+    $("cut").onclick = () => split(ms(audio.currentTime) - source);
+    document.onkeydown = (e) => {
+      if (
+        e.key.toLowerCase() === "c" &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        !e.repeat &&
+        !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)
+      )
+        $("cut").click();
+    };
+    const valid = (a, b) =>
+      Number.isSafeInteger(a) &&
+      a >= 0 &&
+      Number.isSafeInteger(b) &&
+      b > 0 &&
+      a + b < 360000000;
+    function reset(a, b, skipPrompt = false) {
+      if (!valid(a, b) || (url && a + b > ms(audio.duration)))
+        return msg(
+          t("Check range and audio length.", "请检查时间范围及音频长度。"),
+        );
+      if (
+        !skipPrompt &&
+        !confirm(
+          t(
+            "Reset cuts and text to one blank shot?",
+            "将全部镜头和文字重置为一个空镜头？",
+          ),
+        )
+      )
+        return render();
+      source = a;
+      duration = b;
+      shots = [blank(0, b)];
+      dirty = true;
+      render();
+      seek(shots[0]);
+    }
+    $("range").onclick = () =>
+      reset(ms($("start").value), ms($("length").value));
+    $("file").onchange = (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      if (url) URL.revokeObjectURL(url);
+      url = URL.createObjectURL(f);
+      audio.src = url;
+      audio.onloadedmetadata = () => {
+        render();
+        if (
+          confirm(
+            t(
+              "Reset to one blank shot for the full recording? Cancel keeps current shots.",
+              "重置为覆盖整首歌的空镜头？取消则保留现有分镜。",
+            ),
+          )
+        )
+          reset(0, ms(audio.duration), true);
+      };
+      audio.onerror = () => {
+        url = "";
+        render();
+        msg(t("Unsupported audio.", "音频无法播放。"));
+      };
+    };
+    audio.onplay = () => {
+      if (
+        audio.currentTime < source / 1000 ||
+        audio.currentTime >= (source + duration) / 1000
+      )
+        audio.currentTime = source / 1000;
+    };
+    audio.ontimeupdate = () => {
+      if (!audio.paused && audio.currentTime >= (source + duration) / 1000)
+        audio.pause();
+    };
+    function validate(p) {
+      const good = (x) => typeof x === "string" && x.trim();
+      if (
+        !good(p.title) ||
+        !good(p.aspectRatio) ||
+        !valid(p.sourceStartMs, p.durationMs) ||
+        !Array.isArray(p.shots) ||
+        !p.shots.length
+      )
+        throw Error(t("Invalid project.", "项目数据不完整。"));
+      let end = 0;
+      const ids = new Set();
+      p.shots.forEach((s, i) => {
+        if (
+          ![s.id, s.cue, s.still, s.motion].every(good) ||
+          ids.has(s.id.trim()) ||
+          s.startMs !== end ||
+          !Number.isSafeInteger(s.endMs) ||
+          s.endMs <= end ||
+          typeof s.lipSync !== "boolean"
+        )
+          throw Error(
+            t("Check fields and timing in shot ", "请检查镜头文字及时间：") +
+              (i + 1),
+          );
+        ids.add(s.id.trim());
+        end = s.endMs;
+      });
+      if (end !== p.durationMs)
+        throw Error(t("Duration mismatch.", "时长不匹配。"));
+    }
+    $("import").onchange = async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      e.target.value = "";
+      try {
+        const p = JSON.parse(await f.text());
+        validate(p);
+        if (dirty && !confirm(t("Replace current edits?", "替换当前修改？")))
+          return;
+        if (
+          !Array.from($("ratio").options).some((o) => o.value === p.aspectRatio)
+        )
+          option($("ratio"), p.aspectRatio, p.aspectRatio);
+        $("ratio").value = p.aspectRatio;
+        $("title").value = p.title;
+        source = p.sourceStartMs;
+        duration = p.durationMs;
+        shots = p.shots;
+        dirty = false;
+        render();
+      } catch (err) {
+        msg(err.message);
+      }
+    };
+    function project() {
+      if (ms($("start").value) !== source || ms($("length").value) !== duration)
+        throw Error(t("Apply the range first.", "请先应用时间范围。"));
+      if (url && source + duration > ms(audio.duration))
+        throw Error(t("Plan exceeds recording.", "计划超过录音时长。"));
+      const p = {
+        title: $("title").value,
+        aspectRatio: $("ratio").value,
+        sourceStartMs: source,
+        durationMs: duration,
+        shots: shots.map(
+          ({ startMs, endMs, cue, still, motion, lipSync }, i) => ({
+            id: "shot-" + (i + 1),
+            startMs,
+            endMs,
+            cue,
+            still,
+            motion,
+            lipSync,
+          }),
+        ),
+      };
+      validate(p);
+      return p;
+    }
+    const stamp = (n) =>
+      String(Math.floor(n / 3600000)).padStart(2, "0") +
+      ":" +
+      clock(n % 3600000).replace(".", ",");
+    const csv = (x) =>
+      '"' +
+      String(x)
+        .replace(/^[\s]*[=+@-]/, "'$&")
+        .replaceAll('"', '""') +
+      '"';
+    function output(kind, p) {
+      if (kind === "json") return JSON.stringify(p, null, 2);
+      if (kind === "srt")
+        return (
+          shots
+            .map((s, i) =>
+              [
+                i + 1,
+                stamp(source + s.startMs) + " --> " + stamp(source + s.endMs),
+                s.cue.replace(/\s+/g, " "),
+              ].join("\n"),
+            )
+            .join("\n\n") + "\n"
+        );
+      if (kind === "csv")
+        return (
+          "\ufeff" +
+          [
+            ["start_ms", "end_ms", "cue", "still", "motion", "lip_sync"],
+            ...shots.map((s) => [
+              source + s.startMs,
+              source + s.endMs,
+              s.cue,
+              s.still,
+              s.motion,
+              s.lipSync,
+            ]),
+          ]
+            .map((r) => r.map(csv).join(","))
+            .join("\r\n")
+        );
+      return (
+        "# " +
+        p.title +
+        " · " +
+        p.aspectRatio +
+        "\n\n" +
+        shots
+          .map(
+            (s) =>
+              "## " +
+              clock(source + s.startMs) +
+              " – " +
+              clock(source + s.endMs) +
+              " · " +
+              s.cue +
+              "\n\nFrame — " +
+              s.still +
+              "\n\nMotion — " +
+              s.motion +
+              "\n\nLip sync — " +
+              s.lipSync,
+          )
+          .join("\n\n")
+      );
+    }
+    for (const kind of ["json", "md", "srt", "csv", "copy"])
+      $(kind === "json" ? "save" : kind).onclick = async () => {
+        try {
+          const text = output(kind, project());
+          if (kind === "copy") {
+            await navigator.clipboard.writeText(text);
+            msg(t("Copied", "已复制"));
+            return;
+          }
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(
+            new Blob([text], { type: "text/plain;charset=utf-8" }),
+          );
+          a.download = "storyboard." + kind;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+          if (kind === "json") dirty = false;
+          msg(t("Exported ", "已导出 ") + kind);
+        } catch (err) {
+          msg(err.message);
+          $("msg").scrollIntoView({ block: "center" });
+        }
+      };
+    window.onbeforeunload = (e) => {
+      if (dirty) {
+        e.preventDefault();
+        e.returnValue = true;
+      }
+    };
+    $("title").oninput = $("ratio").onchange = () => (dirty = true);
+    shots = [
+      {
+        id: "drum",
+        startMs: 0,
+        endMs: 5000,
+        cue: "A rhythm before the vocal",
+        still:
+          "Close view of a chrome washer in a midnight laundromat. A red scarf rests against the round glass under cool fluorescent tubes.",
+        motion:
+          "Keep the lens fixed. The drum makes its last half turn and the scarf drops to the bottom of the window.",
+        lipSync: false,
+      },
+      {
+        id: "seat",
+        startMs: 5000,
+        endMs: 10000,
+        cue: "A second person is missing",
+        still:
+          "Wide view of the same laundromat. A woman in a navy coat sits beside an empty yellow chair. The red scarf lies across her knees.",
+        motion:
+          "Dolly slowly toward the chairs as she folds the scarf once. End with her looking toward the door.",
+        lipSync: false,
+      },
+      {
+        id: "return",
+        startMs: 10000,
+        endMs: 15000,
+        cue: "Answer the glance on the hook",
+        still:
+          "Over the navy shoulder toward the glass door. A figure in a yellow raincoat waits outside, framed by the round door decal.",
+        motion:
+          "The figure lifts one hand to the glass. Shift focus back to the red scarf as the seated woman lifts it into frame.",
+        lipSync: false,
+      },
+    ];
+    $("style").onchange();
+    translate();
+  </script>
+</html>
