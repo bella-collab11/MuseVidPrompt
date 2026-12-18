@@ -1,0 +1,4 @@
+interface:
+  display_name: "MuseVid Storyboard"
+  short_description: "Plan music video shots and prompts from a song"
+  default_prompt: "Use $musevid-storyboard to plan shots for my song."

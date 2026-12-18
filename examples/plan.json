@@ -1,0 +1,35 @@
+{
+  "title": "The Last Wash",
+  "aspectRatio": "16:9",
+  "sourceStartMs": 0,
+  "durationMs": 15000,
+  "shots": [
+    {
+      "id": "drum",
+      "startMs": 0,
+      "endMs": 5000,
+      "cue": "A rhythm before the vocal",
+      "still": "Close view of a chrome washer in a midnight laundromat. A red scarf rests against the round glass under cool fluorescent tubes.",
+      "motion": "Keep the lens fixed. The drum makes its last half turn and the scarf drops to the bottom of the window.",
+      "lipSync": false
+    },
+    {
+      "id": "seat",
+      "startMs": 5000,
+      "endMs": 10000,
+      "cue": "A second person is missing",
+      "still": "Wide view of the same laundromat. A woman in a navy coat sits beside an empty yellow chair. The red scarf lies across her knees.",
+      "motion": "Dolly slowly toward the chairs as she folds the scarf once. End with her looking toward the door.",
+      "lipSync": false
+    },
+    {
+      "id": "return",
+      "startMs": 10000,
+      "endMs": 15000,
+      "cue": "Answer the glance on the hook",
+      "still": "Over the navy shoulder toward the glass door. A figure in a yellow raincoat waits outside, framed by the round door decal.",
+      "motion": "The figure lifts one hand to the glass. Shift focus back to the red scarf as the seated woman lifts it into frame.",
+      "lipSync": false
+    }
+  ]
+}
